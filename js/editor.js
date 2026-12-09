@@ -13,14 +13,20 @@ const hsTitle = document.getElementById('hs-title');
 const hsLabel = document.getElementById('hs-label');
 const hsText = document.getElementById('hs-text');
 
-// 获取所有图片文件名（从已保存数据 + 手动维护）
-// 由于浏览器无法直接列目录，我们依赖 localStorage + 用户添加
+// 使用 data.js 里的完整图片列表
 let allFilenames = [];
 
 function refreshFileList() {
-  const saved = getHotspotData();
-  allFilenames = Object.keys(saved);
-  // 如果没有，给一个空状态
+  // 优先使用 data.js 导出的 imageFiles
+  if (typeof imageFiles !== 'undefined' && imageFiles.length) {
+    allFilenames = imageFiles.slice();
+  } else if (typeof allImageFiles !== 'undefined' && allImageFiles.length) {
+    allFilenames = allImageFiles.slice();
+  } else {
+    // 兜底：从已保存数据取
+    const saved = getHotspotData();
+    allFilenames = Object.keys(saved);
+  }
 }
 
 function loadEditorImage(index) {
@@ -36,11 +42,14 @@ function loadEditorImage(index) {
 
   const filename = allFilenames[index];
   const saved = getHotspotData();
-  const data = saved[filename] || { name: filename, hotspots: JSON.parse(JSON.stringify(defaultHotspots)) };
+  const data = saved[filename] || { 
+    name: filename, 
+    hotspots: JSON.parse(JSON.stringify(defaultHotspots)) 
+  };
 
-  editorImage.src = `assets/images/${filename}`;
-  editorCounter.textContent = `${index + 1} / ${allFilenames.length}`;
-  currentHotspots = data.hotspots || [];
+  editorImage.src = 'assets/images/' + filename;
+  editorCounter.textContent = (index + 1) + ' / ' + allFilenames.length;
+  currentHotspots = JSON.parse(JSON.stringify(data.hotspots || defaultHotspots));
   activeHsIndex = -1;
   renderEditorHotspots();
   hideForm();
@@ -61,28 +70,26 @@ function renderEditorHotspots() {
     handle.className = 'resize-handle';
     el.appendChild(handle);
 
-    // 选中
     el.addEventListener('touchstart', (e) => {
       e.stopPropagation();
       activeHsIndex = i;
       renderEditorHotspots();
-      showForm(hs);
+      showForm(currentHotspots[i]);
 
       const touch = e.touches[0];
-      const rect = editorHotspots.getBoundingClientRect();
 
       if (e.target.classList.contains('resize-handle')) {
         isResizing = true;
         startX = touch.clientX;
         startY = touch.clientY;
-        startW = hs.width;
-        startH = hs.height;
+        startW = currentHotspots[i].width;
+        startH = currentHotspots[i].height;
       } else {
         isDragging = true;
         startX = touch.clientX;
         startY = touch.clientY;
-        startLeft = hs.left;
-        startTop = hs.top;
+        startLeft = currentHotspots[i].left;
+        startTop = currentHotspots[i].top;
       }
     }, {passive: false});
 
@@ -169,7 +176,7 @@ document.getElementById('delete-hotspot').addEventListener('click', () => {
 // 保存当前图片的热区
 document.getElementById('save-btn').addEventListener('click', () => {
   if (allFilenames.length === 0) {
-    alert('请先添加图片');
+    alert('没有图片');
     return;
   }
   updateActiveFromForm();
@@ -180,6 +187,10 @@ document.getElementById('save-btn').addEventListener('click', () => {
     hotspots: currentHotspots
   };
   if (saveHotspotData(saved)) {
+    // 同步更新全局 images
+    if (typeof buildImages === 'function') {
+      images = buildImages();
+    }
     const btn = document.getElementById('save-btn');
     btn.textContent = '已保存';
     setTimeout(() => btn.textContent = '保存', 1500);
@@ -197,11 +208,9 @@ document.getElementById('next-img').addEventListener('click', () => loadEditorIm
 window.onload = () => {
   refreshFileList();
 
-  // 如果 localStorage 是空的，尝试提示用户
   if (allFilenames.length === 0) {
-    editorCounter.textContent = '暂无数据';
-    // 可以在这里引导用户
-    alert('当前还没有热区数据。\n\n因为浏览器无法直接读取文件夹，你需要先在编辑器里手动关联图片，或等我帮你批量生成初始数据。');
+    editorCounter.textContent = '0 / 0';
+    alert('没有找到图片列表，请检查 data.js');
   } else {
     loadEditorImage(0);
   }
