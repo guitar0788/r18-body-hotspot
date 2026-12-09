@@ -30,8 +30,10 @@
 
     <div id="editor-bottom">
       <div class="btn-row">
-        <button id="add-hotspot">＋ 添加热区</button>
-        <button id="delete-hotspot" class="danger">删除当前</button>
+        <button id="add-hotspot">＋ 添加</button>
+        <button id="delete-hotspot" class="danger">删除</button>
+        <button id="gen-btn">AI生成</button>
+        <button id="api-config-btn">API</button>
       </div>
 
       <div id="edit-form" class="hidden">
@@ -42,10 +44,33 @@
         <input type="text" id="hs-label" placeholder="列表里显示的名字">
         
         <label>黄文内容</label>
-        <textarea id="hs-text" rows="5" placeholder="点击后弹出的露骨描述..."></textarea>
+        <textarea id="hs-text" rows="6" placeholder="点击后弹出的露骨描述..."></textarea>
       </div>
 
-      <div class="tip">提示：拖动热区移动，拖动右下角圆点缩放</div>
+      <div class="tip">拖动热区移动 · 拖右下角圆点缩放 · 选中后可AI生成</div>
+    </div>
+
+    <!-- API 配置弹窗 -->
+    <div id="api-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-title">自定义 API 配置</div>
+        <label>API Base URL</label>
+        <input type="text" id="api-base" placeholder="https://api.openai.com/v1 或你的中转地址">
+        <label>API Key</label>
+        <input type="password" id="api-key" placeholder="sk-...">
+        <label>模型名称</label>
+        <input type="text" id="api-model" placeholder="gpt-4o-mini / claude-3-5-sonnet 等">
+        <div class="modal-btns">
+          <button id="api-save">保存配置</button>
+          <button id="api-close" class="secondary">关闭</button>
+        </div>
+        <p class="modal-tip">配置保存在本地，仅你自己可见。生成时会自动注入R18前置提示。</p>
+      </div>
+    </div>
+
+    <!-- 生成中遮罩 -->
+    <div id="loading" class="modal hidden">
+      <div class="loading-text">正在生成...</div>
     </div>
   </div>
 
