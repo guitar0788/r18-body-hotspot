@@ -1,2 +1,16 @@
-# r18-body-hotspot
-R18 Gay interactive body hotspot viewer - click injured parts (swollen feet, casts, etc.) for explicit sexual descriptions. No story, no gallery.
+# R18 Body Hotspot Viewer
+
+**R18 性向 Gay 身体热区触发器**
+
+点击图片上的受伤部位（肿胀脚掌、脚趾、石膏边缘、大腿等），直接弹出对应的露骨性向描述。
+
+- 无故事
+- 无图库
+- 纯交互触发
+
+## 使用方法
+1. 把图片上传到 `assets/images/`
+2. 在 `js/data.js` 里配置每张图的热区和对应文字
+3. 打开 `index.html` 即可
+
+目前已预留前几张图的结构，你把图片放进去并微调坐标即可。
