@@ -36,6 +36,12 @@
         <button id="api-config-btn">API</button>
       </div>
 
+      <div class="btn-row" style="margin-top:6px">
+        <button id="export-btn" style="background:#1a2a3a;color:#6b9bff">导出数据</button>
+        <button id="import-btn" style="background:#1a2a3a;color:#6b9bff">导入数据</button>
+        <input type="file" id="import-input" accept=".json" style="display:none">
+      </div>
+
       <div id="edit-form" class="hidden">
         <label>标题</label>
         <input type="text" id="hs-title" placeholder="例如：肿胀脚掌">
@@ -47,7 +53,7 @@
         <textarea id="hs-text" rows="6" placeholder="点击后弹出的露骨描述..."></textarea>
       </div>
 
-      <div class="tip">拖动热区移动 · 拖右下角圆点缩放 · 选中后可AI生成</div>
+      <div class="tip">本地保存仅限本机 · 导出后可上传到仓库变成云端数据</div>
     </div>
 
     <!-- API 配置弹窗 -->
