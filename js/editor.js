@@ -16,18 +16,23 @@ const hsText = document.getElementById('hs-text');
 let allFilenames = [];
 
 function refreshFileList() {
-  if (typeof imageFiles !== 'undefined' && imageFiles.length) {
+  // 强制使用 data.js 里的完整列表
+  if (typeof imageFiles !== 'undefined' && Array.isArray(imageFiles) && imageFiles.length > 0) {
     allFilenames = imageFiles.slice();
-  } else if (typeof allImageFiles !== 'undefined' && allImageFiles.length) {
+  } else if (typeof allImageFiles !== 'undefined' && Array.isArray(allImageFiles) && allImageFiles.length > 0) {
     allFilenames = allImageFiles.slice();
   } else {
-    allFilenames = Object.keys(getHotspotData());
+    allFilenames = [];
+    console.error('imageFiles 未定义，请检查 data.js 是否正确加载');
   }
+  console.log('已加载图片数量:', allFilenames.length);
 }
 
 function loadEditorImage(index) {
   if (allFilenames.length === 0) {
     editorCounter.textContent = '0 / 0';
+    editorImage.src = '';
+    editorHotspots.innerHTML = '';
     return;
   }
   if (index < 0) index = allFilenames.length - 1;
@@ -113,7 +118,6 @@ hsTitle.addEventListener('input', updateActiveFromForm);
 hsLabel.addEventListener('input', updateActiveFromForm);
 hsText.addEventListener('input', updateActiveFromForm);
 
-// 更跟手的拖动
 document.addEventListener('touchmove', (e) => {
   if (!isDragging && !isResizing) return;
   if (activeHsIndex < 0) return;
@@ -134,7 +138,6 @@ document.addEventListener('touchmove', (e) => {
     hs.height = Math.max(10, Math.min(100 - hs.top, startH + dy));
   }
 
-  // 直接更新DOM，不重绘全部，更流畅
   const el = editorHotspots.children[activeHsIndex];
   if (el) {
     el.style.left = hs.left + '%';
@@ -172,7 +175,7 @@ document.getElementById('delete-hotspot').addEventListener('click', () => {
   hideForm();
 });
 
-// 保存
+// 保存到本地
 document.getElementById('save-btn').addEventListener('click', () => {
   if (allFilenames.length === 0) return;
   updateActiveFromForm();
@@ -187,6 +190,60 @@ document.getElementById('save-btn').addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate(40);
   }
 });
+
+// ========== 导出 / 导入（用于上传到 GitHub 云端） ==========
+function exportData() {
+  // 先保存当前
+  if (allFilenames.length && activeHsIndex >= 0) updateActiveFromForm();
+  const filename = allFilenames[currentIndex];
+  if (filename) {
+    const saved = getHotspotData();
+    saved[filename] = { name: filename, hotspots: currentHotspots };
+    saveHotspotData(saved);
+  }
+
+  const data = getHotspotData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hotspot_data.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  alert('已导出 hotspot_data.json\n\n把这个文件发给我，或上传到仓库，我可以帮你变成所有人都能用的云端数据。');
+}
+
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (saveHotspotData(data)) {
+        if (typeof buildImages === 'function') images = buildImages();
+        loadEditorImage(currentIndex);
+        alert('导入成功！共 ' + Object.keys(data).length + ' 张图的热区数据');
+      }
+    } catch (err) {
+      alert('导入失败：文件格式不对');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// 绑定导出导入（如果按钮存在）
+setTimeout(() => {
+  const exportBtn = document.getElementById('export-btn');
+  const importBtn = document.getElementById('import-btn');
+  const importInput = document.getElementById('import-input');
+
+  if (exportBtn) exportBtn.addEventListener('click', exportData);
+  if (importBtn && importInput) {
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) importData(e.target.files[0]);
+    });
+  }
+}, 100);
 
 document.getElementById('prev-img').addEventListener('click', () => loadEditorImage(currentIndex - 1));
 document.getElementById('next-img').addEventListener('click', () => loadEditorImage(currentIndex + 1));
@@ -302,7 +359,7 @@ window.onload = () => {
   refreshFileList();
   if (allFilenames.length === 0) {
     editorCounter.textContent = '0 / 0';
-    alert('没有找到图片列表');
+    alert('图片列表加载失败，请强制刷新页面（清除缓存）后再试');
   } else {
     loadEditorImage(0);
   }
