@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>热区编辑器 - R18 Body Hotspot</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <div id="editor-app">
+    <div id="editor-top">
+      <a href="index.html" class="back-btn">‹</a>
+      <div class="editor-title">热区编辑器</div>
+      <button id="save-btn">保存</button>
+    </div>
+
+    <div id="editor-toolbar">
+      <button id="prev-img">‹ 上张</button>
+      <span id="editor-counter">1 / 1</span>
+      <button id="next-img">下张 ›</button>
+    </div>
+
+    <div id="editor-viewer-wrap">
+      <div id="editor-viewer">
+        <img id="editor-image" src="" alt="">
+        <div id="editor-hotspots"></div>
+      </div>
+    </div>
+
+    <div id="editor-bottom">
+      <div class="btn-row">
+        <button id="add-hotspot">＋ 添加热区</button>
+        <button id="delete-hotspot" class="danger">删除当前</button>
+      </div>
+
+      <div id="edit-form" class="hidden">
+        <label>标题</label>
+        <input type="text" id="hs-title" placeholder="例如：肿胀脚掌">
+        
+        <label>显示名称</label>
+        <input type="text" id="hs-label" placeholder="列表里显示的名字">
+        
+        <label>黄文内容</label>
+        <textarea id="hs-text" rows="5" placeholder="点击后弹出的露骨描述..."></textarea>
+      </div>
+
+      <div class="tip">提示：拖动热区移动，拖动右下角圆点缩放</div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

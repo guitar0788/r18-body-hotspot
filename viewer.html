@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>查看器 - R18 Body Hotspot</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+  <div id="app">
+    <div id="top-bar">
+      <a href="index.html" class="back-btn">‹</a>
+      <div id="image-switcher">
+        <button id="prev-btn">‹</button>
+        <span id="image-counter">1 / 1</span>
+        <button id="next-btn">›</button>
+      </div>
+      <div id="tools">
+        <button id="toggle-hotspots">热区</button>
+        <button id="toggle-list">列表</button>
+      </div>
+    </div>
+
+    <div id="viewer-wrapper">
+      <div id="viewer">
+        <img id="main-image" src="" alt="">
+        <div id="hotspots"></div>
+        <div id="image-name"></div>
+      </div>
+    </div>
+
+    <div id="progress-dots"></div>
+
+    <div id="hotspot-list" class="hidden">
+      <div id="list-title">可点击部位</div>
+      <div id="list-items"></div>
+    </div>
+
+    <div id="overlay" class="hidden">
+      <div id="panel">
+        <div id="panel-handle"></div>
+        <div id="panel-header">
+          <div id="panel-title"></div>
+          <button id="copy-btn">复制</button>
+        </div>
+        <div id="panel-content"></div>
+        <button id="close-btn">关闭</button>
+      </div>
+    </div>
+
+    <div id="hint">点击触发 · 双击显示热区 · 长按临时显示</div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/viewer.js"></script>
+</body>
+</html>

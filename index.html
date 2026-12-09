@@ -4,62 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>R18 Body Hotspot</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <div id="app">
-    <!-- 顶部栏 -->
-    <div id="top-bar">
-      <div id="image-switcher">
-        <button id="prev-btn">‹</button>
-        <span id="image-counter">1 / 1</span>
-        <button id="next-btn">›</button>
-      </div>
-      <div id="tools">
-        <button id="toggle-hotspots" title="显示/隐藏热区边框">热区</button>
-        <button id="toggle-list" title="部位列表">列表</button>
-        <button id="fullscreen-btn" title="全屏">⛶</button>
-      </div>
-    </div>
+  <div class="page home-page">
+    <header class="home-header">
+      <h1>R18 Body Hotspot</h1>
+      <p class="subtitle">点击受伤部位 · 触发露骨描述</p>
+    </header>
 
-    <!-- 主图区域 (强制4:3) -->
-    <div id="viewer-wrapper">
-      <div id="viewer">
-        <img id="main-image" src="" alt="">
-        <div id="hotspots"></div>
-        <div id="image-name"></div>
-      </div>
-    </div>
-
-    <!-- 底部进度点 -->
-    <div id="progress-dots"></div>
-
-    <!-- 部位快速列表 -->
-    <div id="hotspot-list" class="hidden">
-      <div id="list-title">可点击部位</div>
-      <div id="list-items"></div>
-    </div>
-
-    <!-- 弹出层 -->
-    <div id="overlay" class="hidden">
-      <div id="panel">
-        <div id="panel-handle"></div>
-        <div id="panel-header">
-          <div id="panel-title"></div>
-          <button id="copy-btn">复制</button>
+    <main class="home-main">
+      <a href="viewer.html" class="menu-card primary">
+        <div class="card-icon">▶</div>
+        <div class="card-text">
+          <div class="card-title">开始查看</div>
+          <div class="card-desc">进入热区查看器</div>
         </div>
-        <div id="panel-content"></div>
-        <button id="close-btn">关闭</button>
-      </div>
-    </div>
+      </a>
 
-    <!-- 提示 -->
-    <div id="hint">点击触发 · 双击显示热区 · 长按临时显示</div>
+      <a href="editor.html" class="menu-card">
+        <div class="card-icon">✎</div>
+        <div class="card-text">
+          <div class="card-title">热区编辑器</div>
+          <div class="card-desc">手机上调整位置和文字</div>
+        </div>
+      </a>
+
+      <div class="menu-card info">
+        <div class="card-icon">ℹ</div>
+        <div class="card-text">
+          <div class="card-title">使用说明</div>
+          <div class="card-desc">
+            · 点击对应身体部位触发<br>
+            · 双击切换热区显示<br>
+            · 长按临时显示热区<br>
+            · 编辑器可保存到本地
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      <span id="image-count">检测图片中...</span>
+    </footer>
   </div>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+    // 简单统计图片数量
+    document.getElementById('image-count').textContent = 
+      `已加载 ${images.length} 张图片`;
+  </script>
 </body>
 </html>
