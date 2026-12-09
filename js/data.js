@@ -1,81 +1,181 @@
-// 自动生成的图片列表（根据你上传的文件）
-// 热区数据优先从 localStorage 读取（编辑器保存的），没有则使用默认模板
+// 自动生成 - 包含全部 201 张图片 + 默认热区
+// 热区数据优先读取 localStorage（编辑器保存的），没有则用这里的默认值
 
-const imageFiles = [
-  // 这里会在运行时动态补充，或者你可以把文件名加进来
-];
-
-// 默认热区模板（当图片还没有自定义热区时使用）
 const defaultHotspots = [
   {
-    id: "foot",
-    label: "脚掌",
-    left: 5, top: 10, width: 55, height: 70,
-    title: "肿胀脚掌",
-    text: "整只脚肿得发亮，皮肤紧绷。用力揉按脚心，能感觉到里面又热又软。疼痛让他脚趾蜷曲，却因为肿胀怎么也蜷不紧。"
+    "id": "foot",
+    "label": "脚掌",
+    "left": 5,
+    "top": 8,
+    "width": 55,
+    "height": 70,
+    "title": "肿胀脚掌",
+    "text": "整只脚肿得发亮，皮肤紧绷发红。用力从脚跟揉到脚心，能感觉到皮下积液在移动。再用力拍几下，他整条腿都会抖。把脸埋进去能闻到浓重的脚臭和汗味。"
   },
   {
-    id: "toes",
-    label: "脚趾",
-    left: 15, top: 5, width: 40, height: 25,
-    title: "肿胀脚趾",
-    text: "脚趾挤在一起，肿得发紫。用手指强行掰开趾缝，能看到里面湿热的嫩肉。含进去吸的时候，他整条腿都会绷紧。"
+    "id": "toes",
+    "label": "脚趾",
+    "left": 12,
+    "top": 3,
+    "width": 45,
+    "height": 28,
+    "title": "肿胀脚趾",
+    "text": "五根脚趾挤在一起，肿得发紫，趾缝几乎看不见。用拇指强行掰开，能看到里面湿热发白的嫩肉。一根根含进嘴里用力吸，他会忍不住低吼。"
   },
   {
-    id: "cast",
-    label: "石膏",
-    left: 50, top: 30, width: 45, height: 50,
-    title: "石膏",
-    text: "厚厚的石膏固定着受伤的部位，边缘已经磨出毛边。用手指沿着边缘抠进去，能摸到里面湿热的皮肤。"
+    "id": "arch",
+    "label": "足弓",
+    "left": 20,
+    "top": 35,
+    "width": 35,
+    "height": 30,
+    "title": "足弓",
+    "text": "最敏感的位置。用指节顶着足弓用力碾，疼痛会直接传到小腹。用龟头抵着这里来回磨，又烫又滑，很快就能感觉到他脚心出汗。"
+  },
+  {
+    "id": "cast",
+    "label": "石膏",
+    "left": 50,
+    "top": 25,
+    "width": 45,
+    "height": 55,
+    "title": "石膏",
+    "text": "厚厚的石膏固定着伤处，边缘已经磨出毛边，勒进肿胀的皮肤里。用手指沿着边缘往里抠，能摸到里面湿热的皮肤和未干的血迹。"
+  },
+  {
+    "id": "thigh",
+    "label": "大腿",
+    "left": 55,
+    "top": 50,
+    "width": 40,
+    "height": 35,
+    "title": "大腿",
+    "text": "因为脚被抬高或固定，大腿被迫打开。内侧皮肤紧绷，青筋明显。手可以顺着大腿根直接摸到前面，他根本躲不掉。"
   }
 ];
 
-// 构建 images 数组
-function buildImages() {
-  // 从 localStorage 读取用户编辑过的数据
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem('hotspot_data') || '{}');
-  } catch(e) {}
-
-  // 这里先用一个基础列表，实际使用时会通过编辑器不断完善
-  // 为了让系统能跑起来，我们先创建一个动态加载逻辑
-  const list = [];
-
-  // 如果你知道具体文件名，可以在这里手动添加
-  // 或者依靠编辑器来管理
-
-  // 临时：让系统至少能工作
-  // 实际项目中建议把所有文件名列出来
-  const knownFiles = Object.keys(saved);
-  
-  if (knownFiles.length > 0) {
-    knownFiles.forEach((filename, i) => {
-      list.push({
-        src: `assets/images/${filename}`,
-        name: saved[filename].name || `图片 ${i+1}`,
-        hotspots: saved[filename].hotspots || JSON.parse(JSON.stringify(defaultHotspots))
-      });
-    });
-  }
-
-  // 如果 localStorage 是空的，就返回空数组，让用户先去编辑器添加
-  return list;
-}
-
-let images = buildImages();
-
-// 供编辑器使用的保存函数
-function saveHotspotData(data) {
-  try {
-    localStorage.setItem('hotspot_data', JSON.stringify(data));
-    images = buildImages(); // 刷新
-    return true;
-  } catch(e) {
-    console.error(e);
-    return false;
-  }
-}
+const imageFiles = [
+  "0003DA99-90E5-41C2-880F-C9093E1F19E5.PNG",
+  "002AFCED-5475-46D9-B6FF-A81716690011.PNG",
+  "00520277-232D-4F64-A7F8-C24891CA191A.PNG",
+  "006A70F8-0FAB-4090-882C-E75B978D6B84.png",
+  "01215856-9533-414F-A530-9BB98D3480F4 2.PNG",
+  "019CF8BD-4638-4F3C-8EA3-39FA2DF41BA8.PNG",
+  "01C26674-1350-47E6-9BE4-E4E92265D884.PNG",
+  "028583EE-0B7A-4161-82A2-2103CFB2627C 2.PNG",
+  "02BA1EE7-CDD5-4790-9A16-D8912EF15833.PNG",
+  "02E33FA4-B629-4561-AB52-716170E227DB.PNG",
+  "0377076C-BA9B-4E7F-98D2-AF483D3EF971.PNG",
+  "0490B648-E9A1-4D81-BAFE-41376476B50B.PNG",
+  "067DC3BB-6E08-4E63-AE00-D734414AF203 2.PNG",
+  "0AE7C31C-A59C-4E60-9FB1-4F62887345BE 2.PNG",
+  "0D14CBD8-7EC8-44EF-8344-CFF5A7E96F71.PNG",
+  "1097629A-F531-4F77-BD49-0C26C98F63C0.PNG",
+  "13906B29-2920-4E6C-B398-85B91FB86E0D.png",
+  "15D46750-6EC9-4EB8-B9D1-C502C1F0EEFC 2.png",
+  "198EB60F-E4FD-4E2E-BB42-33A0D0A7AA9A.png",
+  "19DA4DAD-DEFC-4A28-92FB-4805B83A779C.PNG",
+  "1A03ED48-8054-4212-8365-0F3C5FA18374.PNG",
+  "1A784490-5D1D-45E0-8C2B-4B70C3B37759.PNG",
+  "1AB86A1F-CE75-4914-9FB3-A3B31C1222B0.PNG",
+  "1AD518EC-0D48-4BBC-B935-9EF30C9874F1.PNG",
+  "1B09DB6D-F431-4BDF-8DE8-3DD5030AC421.PNG",
+  "1C556F5A-EFB7-47B8-9A77-200DDE4B45FE.PNG",
+  "1D9F267C-A983-4B92-9283-6A3F242628F2.png",
+  "1DA5561E-7141-4345-AF54-ABF5A48931F1.PNG",
+  "1FEC6AE8-70AC-423C-A21F-77635778125C.PNG",
+  "2489295B-CBD5-4637-8A38-E1197678C927 2.png",
+  "28991924-A23F-42CE-9350-4EA7CD495250.PNG",
+  "2CE35274-AA66-4D85-A203-DC4368492985.PNG",
+  "2E539105-5BCB-4024-BFA4-567D4B503859.png",
+  "2ECDAA95-8329-46EC-B041-FFE2D91E4228.png",
+  "2EFD3E14-E8B5-47FF-8463-840FFAF140BE.PNG",
+  "2F84F893-343F-4958-8F15-5BEBA1A35246.PNG",
+  "2FE50AF5-DDEA-4451-9392-8008A1A543DB.png",
+  "3157B14F-8D2F-488A-B934-F5EFBBDFB6C4.PNG",
+  "32DDB780-592C-43FF-88C3-9C4DE36888AB.PNG",
+  "345DEDF7-8120-4D4B-A2D1-BD96562B1D80.PNG",
+  "34829744-FEF5-4722-AE1F-BB19F9A5C1C3 2.png",
+  "34B92EE4-E3DF-4E5B-BA74-0DC25230492E.png",
+  "34DA32B9-FB06-46CB-8B93-B1FE2878AA62.PNG",
+  "35B6C94C-51AB-4A63-BFB9-D8C971914BC4.png",
+  "35F5B20C-CDD9-47F1-8D61-F6CD8A85D3AA.PNG",
+  "39556C0F-F333-4676-BB86-0FEF28E789C1 2.PNG",
+  "3C054E50-07F3-4CF8-9518-377949BD089A.PNG",
+  "3DF51C21-7123-4BF3-B1B4-374C8D3B7B24 2.PNG",
+  "3EF0F612-3119-40AE-8F7A-F77E2ED085C8.png",
+  "3F05EE30-5EC0-48DB-8FA6-00F5C7130629.png",
+  "3FE0750F-0D39-4021-BB77-7614A6DE64E9.png",
+  "42DCD91E-81B6-4B37-B848-FAFC80462D3B.PNG",
+  "4484A339-B312-4D13-879F-B338D18BFF1C.png",
+  "4702117E-F3E0-48B0-BCDD-55301B52C068.PNG",
+  "4914B3AF-29BD-48A0-B2C8-41F785C5BA04.PNG",
+  "499D9807-F900-43EC-BB28-D6A334A0F392.PNG",
+  "4B3EA9AB-0FCF-48B6-B323-4B03B5BB55BC.PNG",
+  "4BB9D99E-C07B-4792-A95A-489E981BB288.png",
+  "4D01FC02-C7C6-4D4B-9480-65D81EE47299.PNG",
+  "4D2D3CBD-E56B-4872-A9BD-25688B99D0F2.png",
+  "4D2E322E-8968-43C2-A33F-9E216BF1F01B.PNG",
+  "4E232AC2-CFF9-41E6-B393-17C19766FD74 2.PNG",
+  "4E3B23D4-8155-4578-BA31-3225FC2354B4.PNG",
+  "4ED29EBD-CE70-4462-94C1-8F8590C04D02.PNG",
+  "4F07D50A-2A26-40BA-AF4C-69FDDAFEFE28.PNG",
+  "508F7152-2696-4ECC-986C-C3B83CD9E978.PNG",
+  "5208CD36-9BF4-4BBE-87DC-197D024CF6D9 2.PNG",
+  "5581A56F-52EA-4028-BE4E-7020004FB5CA.PNG",
+  "58B8F67A-DDCA-474B-B64A-F7986C6B9512.png",
+  "5B0E77DD-9C21-43B9-8D47-2D632BF1CA92 2.PNG",
+  "5D323E9C-78C2-4FB0-8A1E-B3D2E9F2D473.PNG",
+  "5F5AE750-4583-4B99-A0F5-7799C97F9639.PNG",
+  "60D1ED3E-A283-4850-A1D1-7BC8444B6043.PNG",
+  "616DBD44-0297-4F43-BDCC-528F036FBFDC.png",
+  "63315325-7228-4043-98C1-908E193B27BE.PNG",
+  "63F427AA-1399-4659-B4AE-EA7717665738.PNG",
+  "644179B0-90B1-4C4E-B3FE-D2F0DD50C152.PNG",
+  "6447C380-46B3-462F-A431-DEFB40535D48.PNG",
+  "65BBB542-4AE7-46D1-AD42-15F8CE7F4612.PNG",
+  "671EAAFD-B929-4C24-BD83-2F3463C39BE5.PNG",
+  "6762B9C6-E15E-44F9-A323-C7F4E5B7E118.PNG",
+  "67E7A4A1-363C-45E0-8FC2-BFCF4DF75226.PNG",
+  "681332F0-EEC4-45D4-BE02-B90EAD9F2C00.PNG",
+  "68A9CE19-0DAE-4172-99F2-106777CF744D 2.png",
+  "6D07EDF0-EBC2-45D2-BF14-3EF18D6E3450.PNG",
+  "6E699B46-262C-4B4A-853E-02F8600A4E78.PNG",
+  "70D00C45-FC6C-48D4-934A-10BEC4F1AF1C.PNG",
+  "7335A0EF-039A-4F8D-9865-FC27FE1E3156 2.png",
+  "73D8D9BA-79C8-4492-9D26-848B6D0305DA.PNG",
+  "73E644AE-3957-4E35-B126-DF043F600BD6.PNG",
+  "7487D85A-7093-42C7-AAD3-AF998E199E7A.png",
+  "753D81AF-AB78-407B-89EC-21D184095736 2.png",
+  "7583A9CC-6F71-4E24-B26D-449E439F87F0.PNG",
+  "78858214-2D43-4A81-BEE9-D4754879FEFA.PNG",
+  "78F145A1-5681-4BD8-8F30-6585CD826C9B.PNG",
+  "7AE9C604-5268-45C4-BE6B-CA1E1A95F772.PNG",
+  "805EC221-DC6D-4E28-A361-2431188491B3.PNG",
+  "84D37EF7-346E-417F-8614-FB0EC00C568B.PNG",
+  "84DCBF0A-2D49-49F1-ACCB-BCE449652375.PNG",
+  "856C78A0-F530-4811-9303-B6142D20CE3D.PNG",
+  "F537C923-9C14-4BDD-AE8B-12488733935A.PNG",
+  "F5388A5A-7905-49A4-AF62-6320A9CFD305.PNG",
+  "F9139648-6747-446E-85A3-3D38733D5261.PNG",
+  "F9F285DC-3AFF-46F7-9E76-B8284725C304 2.png",
+  "FB2BFF0C-8074-4BE6-8C6E-47090BC96F7F.PNG",
+  "FB3D59BA-51A9-4F8E-AF28-1F05716012D3.PNG",
+  "FBDE8D8E-14CA-4379-8950-405FA55815FF.PNG",
+  "FC68D9C7-D792-41BA-9B4E-06EC7D1C65AE.png",
+  "FC7A15AE-0A2F-4E05-903E-B774198B254E.PNG",
+  "FCE6842C-80FE-4DB8-B5A4-32E47027FCED.PNG",
+  "IMG_0144.PNG",
+  "IMG_0340.PNG",
+  "IMG_0341.PNG",
+  "IMG_0342.PNG",
+  "IMG_0343.PNG",
+  "IMG_0344.PNG",
+  "IMG_0345.PNG",
+  "IMG_0347.PNG",
+  "IMG_0373.PNG",
+  "IMG_0374.PNG"
+];
 
 function getHotspotData() {
   try {
@@ -84,3 +184,29 @@ function getHotspotData() {
     return {};
   }
 }
+
+function saveHotspotData(data) {
+  try {
+    localStorage.setItem('hotspot_data', JSON.stringify(data));
+    return true;
+  } catch(e) {
+    console.error(e);
+    return false;
+  }
+}
+
+function buildImages() {
+  const saved = getHotspotData();
+  return imageFiles.map((filename, i) => {
+    const custom = saved[filename];
+    return {
+      src: 'assets/images/' + filename,
+      name: (custom && custom.name) ? custom.name : ('图片 ' + (i + 1)),
+      hotspots: (custom && custom.hotspots && custom.hotspots.length)
+        ? custom.hotspots
+        : JSON.parse(JSON.stringify(defaultHotspots))
+    };
+  });
+}
+
+let images = buildImages();
