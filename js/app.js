@@ -1,5 +1,5 @@
 let currentIndex = 0;
-let showHotspots = true;
+let showHotspots = false;  // 默认隐藏热区边框
 let showList = false;
 let touchStartX = 0;
 
@@ -31,7 +31,7 @@ function loadImage(index) {
     imageName.textContent = data.name || `图片 ${index + 1}`;
     imageCounter.textContent = `${index + 1} / ${images.length}`;
 
-    // 重建热区
+    // 重建热区（始终存在且可点击）
     hotspotsContainer.innerHTML = '';
     data.hotspots.forEach(hs => {
       const el = document.createElement('div');
@@ -53,7 +53,7 @@ function loadImage(index) {
     // 更新列表
     renderList(data.hotspots);
 
-    // 控制热区显示
+    // 控制热区视觉显示
     updateHotspotVisibility();
   }, 150);
 }
@@ -66,8 +66,6 @@ function renderList(hotspots) {
     item.textContent = hs.label || hs.title;
     item.addEventListener('click', () => {
       showPanel(hs.title, hs.text);
-      // 可选：点击列表后自动收起
-      // toggleList();
     });
     listItems.appendChild(item);
   });
@@ -85,10 +83,10 @@ function hidePanel() {
 
 function updateHotspotVisibility() {
   if (showHotspots) {
-    hotspotsContainer.classList.remove('hotspots-hidden');
+    hotspotsContainer.classList.add('hotspots-visible');
     toggleHotspotsBtn.classList.add('active');
   } else {
-    hotspotsContainer.classList.add('hotspots-hidden');
+    hotspotsContainer.classList.remove('hotspots-visible');
     toggleHotspotsBtn.classList.remove('active');
   }
 }
