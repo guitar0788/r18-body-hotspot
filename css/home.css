@@ -1,0 +1,92 @@
+.home-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-header {
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.home-header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ff5c5c;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #888;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px;
+  background: #161616;
+  border-radius: 16px;
+  border: 1px solid #2a2a2a;
+  transition: background 0.15s;
+}
+
+.menu-card:active {
+  background: #1f1f1f;
+}
+
+.menu-card.primary {
+  background: linear-gradient(135deg, #2a1212, #1a0a0a);
+  border-color: #5a2020;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.menu-card.primary .card-icon {
+  background: #3a1515;
+  color: #ff6b6b;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+.menu-card.info {
+  margin-top: 8px;
+}
+
+.home-footer {
+  padding: 24px 0 32px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+}
