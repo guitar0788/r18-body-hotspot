@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>R18 Body Hotspot</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -16,16 +18,19 @@
         <button id="next-btn">›</button>
       </div>
       <div id="tools">
-        <button id="toggle-hotspots" class="active" title="显示/隐藏热区">热区</button>
+        <button id="toggle-hotspots" title="显示/隐藏热区边框">热区</button>
         <button id="toggle-list" title="部位列表">列表</button>
+        <button id="fullscreen-btn" title="全屏">⛶</button>
       </div>
     </div>
 
-    <!-- 主图区域 -->
-    <div id="viewer">
-      <img id="main-image" src="" alt="">
-      <div id="hotspots"></div>
-      <div id="image-name"></div>
+    <!-- 主图区域 (强制4:3) -->
+    <div id="viewer-wrapper">
+      <div id="viewer">
+        <img id="main-image" src="" alt="">
+        <div id="hotspots"></div>
+        <div id="image-name"></div>
+      </div>
     </div>
 
     <!-- 部位快速列表 -->
@@ -47,7 +52,7 @@
     </div>
 
     <!-- 提示 -->
-    <div id="hint">点击红色区域 或 打开列表</div>
+    <div id="hint">点击对应位置触发 · 双击切换热区显示</div>
   </div>
 
   <script src="js/data.js"></script>
