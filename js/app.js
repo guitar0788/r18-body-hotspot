@@ -1,8 +1,11 @@
 let currentIndex = 0;
-let showHotspots = false;  // 默认隐藏热区边框
+let showHotspots = false;
 let showList = false;
 let touchStartX = 0;
+let touchStartY = 0;
 let lastTap = 0;
+let longPressTimer = null;
+let isLongPress = false;
 
 const mainImage = document.getElementById('main-image');
 const hotspotsContainer = document.getElementById('hotspots');
@@ -16,12 +19,12 @@ const hotspotList = document.getElementById('hotspot-list');
 const listItems = document.getElementById('list-items');
 const toggleHotspotsBtn = document.getElementById('toggle-hotspots');
 const toggleListBtn = document.getElementById('toggle-list');
+const progressDots = document.getElementById('progress-dots');
 
 function loadImage(index) {
   if (index < 0 || index >= images.length) return;
   currentIndex = index;
 
-  // 记住进度
   try { localStorage.setItem('hotspot_index', index); } catch(e) {}
 
   const data = images[index];
@@ -34,7 +37,7 @@ function loadImage(index) {
     imageName.textContent = data.name || `图片 ${index + 1}`;
     imageCounter.textContent = `${index + 1} / ${images.length}`;
 
-    // 重建热区（始终可点击）
+    // 重建热区
     hotspotsContainer.innerHTML = '';
     data.hotspots.forEach(hs => {
       const el = document.createElement('div');
@@ -47,7 +50,7 @@ function loadImage(index) {
 
       el.addEventListener('click', (e) => {
         e.stopPropagation();
-        // 手机震动反馈
+        if (isLongPress) return;
         if (navigator.vibrate) navigator.vibrate(30);
         showPanel(hs.title, hs.text);
       });
@@ -56,8 +59,32 @@ function loadImage(index) {
     });
 
     renderList(data.hotspots);
+    renderDots();
     updateHotspotVisibility();
+
+    // 预加载相邻图片
+    preloadAdjacent(index);
   }, 150);
+}
+
+function preloadAdjacent(index) {
+  const next = (index + 1) % images.length;
+  const prev = (index - 1 + images.length) % images.length;
+  [next, prev].forEach(i => {
+    if (images[i] && images[i].src) {
+      const img = new Image();
+      img.src = images[i].src;
+    }
+  });
+}
+
+function renderDots() {
+  progressDots.innerHTML = '';
+  images.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === currentIndex ? ' active' : '');
+    progressDots.appendChild(dot);
+  });
 }
 
 function renderList(hotspots) {
@@ -85,6 +112,7 @@ function hidePanel() {
 }
 
 function updateHotspotVisibility() {
+  hotspotsContainer.classList.remove('hotspots-temp');
   if (showHotspots) {
     hotspotsContainer.classList.add('hotspots-visible');
     toggleHotspotsBtn.classList.add('active');
@@ -110,7 +138,6 @@ function toggleList() {
   }
 }
 
-// 全屏
 function toggleFullscreen() {
   const elem = document.documentElement;
   if (!document.fullscreenElement && !document.webkitFullscreenElement) {
@@ -122,48 +149,78 @@ function toggleFullscreen() {
   }
 }
 
-// 复制文字
+// 复制
 document.getElementById('copy-btn').addEventListener('click', () => {
   const text = panelContent.textContent;
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById('copy-btn');
     btn.textContent = '已复制';
     setTimeout(() => btn.textContent = '复制', 1500);
-  }).catch(() => {
-    alert('复制失败，请长按文字手动复制');
-  });
+  }).catch(() => alert('复制失败，请长按文字手动复制'));
 });
 
-// 按钮事件
+// 按钮
 document.getElementById('prev-btn').addEventListener('click', () => {
   loadImage((currentIndex - 1 + images.length) % images.length);
 });
-
 document.getElementById('next-btn').addEventListener('click', () => {
   loadImage((currentIndex + 1) % images.length);
 });
-
 toggleHotspotsBtn.addEventListener('click', toggleHotspots);
 toggleListBtn.addEventListener('click', toggleList);
 document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
-
 document.getElementById('close-btn').addEventListener('click', hidePanel);
+
 overlay.addEventListener('click', (e) => {
   if (e.target === overlay) hidePanel();
 });
 
-// 滑动切换图片
+// 面板下滑关闭
+let panelTouchStartY = 0;
+const panel = document.getElementById('panel');
+panel.addEventListener('touchstart', (e) => {
+  panelTouchStartY = e.changedTouches[0].screenY;
+}, {passive: true});
+
+panel.addEventListener('touchend', (e) => {
+  const diff = e.changedTouches[0].screenY - panelTouchStartY;
+  if (diff > 80) hidePanel();
+}, {passive: true});
+
+// 图片区域手势
 const viewer = document.getElementById('viewer');
+
 viewer.addEventListener('touchstart', (e) => {
   touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+  isLongPress = false;
+
+  // 长按临时显示热区
+  longPressTimer = setTimeout(() => {
+    isLongPress = true;
+    if (!showHotspots) {
+      hotspotsContainer.classList.add('hotspots-temp');
+      if (navigator.vibrate) navigator.vibrate(40);
+    }
+  }, 450);
 }, {passive: true});
 
 viewer.addEventListener('touchend', (e) => {
-  const touchEndX = e.changedTouches[0].screenX;
-  const diff = touchStartX - touchEndX;
+  clearTimeout(longPressTimer);
 
-  if (Math.abs(diff) > 60) {
-    if (diff > 0) {
+  // 取消长按显示
+  if (isLongPress && !showHotspots) {
+    hotspotsContainer.classList.remove('hotspots-temp');
+  }
+
+  const touchEndX = e.changedTouches[0].screenX;
+  const touchEndY = e.changedTouches[0].screenY;
+  const diffX = touchStartX - touchEndX;
+  const diffY = touchStartY - touchEndY;
+
+  // 滑动切换（水平优先）
+  if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX > 0) {
       loadImage((currentIndex + 1) % images.length);
     } else {
       loadImage((currentIndex - 1 + images.length) % images.length);
@@ -171,10 +228,14 @@ viewer.addEventListener('touchend', (e) => {
   }
 }, {passive: true});
 
-// 双击切换热区显示
+viewer.addEventListener('touchmove', () => {
+  clearTimeout(longPressTimer);
+}, {passive: true});
+
+// 双击切换热区
 viewer.addEventListener('click', (e) => {
-  // 如果点的是热区，不处理双击
   if (e.target.classList.contains('hotspot')) return;
+  if (isLongPress) return;
 
   const now = Date.now();
   if (now - lastTap < 300) {
@@ -186,7 +247,6 @@ viewer.addEventListener('click', (e) => {
 
 // 初始化
 window.onload = () => {
-  // 恢复上次进度
   let startIndex = 0;
   try {
     const saved = localStorage.getItem('hotspot_index');
@@ -195,7 +255,7 @@ window.onload = () => {
 
   if (images.length > 0) {
     loadImage(Math.min(startIndex, images.length - 1));
-    setTimeout(() => hint.classList.add('fade'), 3500);
+    setTimeout(() => hint.classList.add('fade'), 4000);
   } else {
     imageCounter.textContent = '无图片';
     imageName.textContent = '请先添加图片到 assets/images/';
