@@ -1,102 +1,86 @@
-// 图片与热区配置
-// 坐标使用百分比 (0~100)，方便不同屏幕自适应
-// 你上传图片后，根据实际构图微调 left/top/width/height
+// 自动生成的图片列表（根据你上传的文件）
+// 热区数据优先从 localStorage 读取（编辑器保存的），没有则使用默认模板
 
-const images = [
-  {
-    src: "assets/images/01.jpg",
-    name: "脚掌特写 · 红肿",
-    hotspots: [
-      {
-        id: "sole",
-        label: "整个脚掌",
-        left: 5, top: 15, width: 90, height: 70,
-        title: "肿胀发紫的脚掌",
-        text: "整只脚肿得像灌了水的肉袋，皮肤紧得发亮，一按一个坑。\n从脚跟狠狠揉到脚心，能感觉到里面的血水和组织液在咕啾作响。\n再用力拍几下，啪啪的声音又闷又响，他整条腿都在抖。\n把脸埋进去，鼻尖顶着最肿的地方深吸，那股又骚又腥的脚臭混着汗味直冲脑门。\n用鸡巴对准脚心一下下戳，龟头陷进软肉里，他又痛又爽，脚趾死命想蜷却蜷不起来。"
-      },
-      {
-        id: "toes",
-        label: "脚趾",
-        left: 15, top: 5, width: 70, height: 25,
-        title: "挤在一起的肿脚趾",
-        text: "五根脚趾肿成紫红色的肉柱，紧紧挤在一起，趾缝几乎被肉填平。\n用拇指硬掰开趾缝，能看到里面又白又湿的嫩肉，还带着点血丝。\n一根一根含进嘴里用力吸，牙齿轻轻磕着趾甲，他马上低吼出声。\n把精液全射在这五根肿脚趾上，再抹均匀，白色的精液顺着紫红的皮肤往下淌，看起来特别脏。\n最后用舌头把趾缝里的精液都舔干净，他会骂你是条狗。"
-      },
-      {
-        id: "arch",
-        label: "足弓",
-        left: 25, top: 40, width: 50, height: 30,
-        title: "最敏感的足弓",
-        text: "这里是他的死穴。\n用指关节顶着足弓最凹的地方用力碾，他整个人都会弹起来，却被颈托和石膏死死按住。\n疼痛会直接传到卵蛋，前面不知不觉就硬了。\n用龟头抵着足弓来回磨，又烫又滑，磨一会儿就能感觉到他脚心开始出汗。\n最后直接射在足弓最深的地方，精液积在那里，像一汪小池子。"
-      }
-    ]
-  },
-  {
-    src: "assets/images/02.jpg",
-    name: "石膏脚趾",
-    hotspots: [
-      {
-        id: "cast-toes",
-        label: "石膏里的脚趾",
-        left: 10, top: 10, width: 80, height: 50,
-        title: "从石膏里伸出的肿脚趾",
-        text: "石膏只包到脚背，五根脚趾赤裸裸地露在外面，肿得发亮，趾甲盖都陷进肉里了。\n从石膏边缘伸进去，能摸到里面湿热黏腻的皮肤，还有没干的血痂。\n用力捏那些露出来的脚趾，疼痛会顺着石膏管往上窜，他会立刻骂娘。\n把鸡巴塞进那几根肿脚趾中间，让他用脚趾夹着你撸。\n因为肿，他夹不紧，只能任你在他脚趾缝里进进出出，最后全射在石膏边缘。"
-      },
-      {
-        id: "cast-edge",
-        label: "石膏边缘",
-        left: 5, top: 50, width: 90, height: 25,
-        title: "磨出血的石膏边缘",
-        text: "石膏边缘已经磨出毛刺，深深勒进肿胀的皮肤里，一圈都是红印和血丝。\n用手指沿着边缘硬往里抠，能感觉到里面又热又湿，还有细小的血点。\n故意把边缘往下压，让它更深地咬进肉里，他会痛得直吸冷气，前面却硬得发疼。\n这里很适合绑绳子。把绳子从石膏边缘勒进去，再往上拉，他整条腿都会被迫抬高，动弹不得。"
-      },
-      {
-        id: "cast-surface",
-        label: "石膏表面",
-        left: 20, top: 30, width: 60, height: 30,
-        title: "粗糙的石膏壳",
-        text: "厚厚的石膏又硬又糙，上面还沾着灰和汗渍。\n用鸡巴在上面蹭，能感觉到粗糙的颗粒刮着龟头，又疼又刺激。\n把精液射在石膏上，白色的液体顺着凹凸的表面往下爬，看起来特别色情。\n等干了之后会留下一层精斑，每次看到都知道这只脚被怎么用过。"
-      }
-    ]
-  },
-  {
-    src: "assets/images/03.jpg",
-    name: "轮椅高抬脚",
-    hotspots: [
-      {
-        id: "raised-foot",
-        label: "高抬的脚",
-        left: 5, top: 5, width: 55, height: 70,
-        title: "被迫高高抬起的肿脚",
-        text: "整条腿被枕头垫得很高，肿脚正对着你的脸和鸡巴。\n这个角度最适合直接坐上去。\n肿胀发烫的脚心会深深陷进你的臀缝，或者顶着你的会阴和卵蛋。\n他想把腿收回去，却因为颈托和手臂石膏一点力气都使不上。\n你只要稍微前后磨，他就会痛得骂人，前面却越来越硬。"
-      },
-      {
-        id: "thigh",
-        label: "大腿",
-        left: 50, top: 40, width: 45, height: 40,
-        title: "被迫分开的粗大腿",
-        text: "因为脚被高抬，两条大腿被迫大大打开，内侧的嫩肉都绷紧了。\n手可以直接顺着大腿根摸进去，握住他已经硬起来的鸡巴。\n一边用另一只手用力揉他的肿脚，一边快速撸他，双重刺激会让他很快缴械。\n射的时候精液会溅到自己的小腹和石膏上，显得特别狼狈。"
-      },
-      {
-        id: "crotch",
-        label: "裆部",
-        left: 45, top: 55, width: 30, height: 25,
-        title: "已经硬起来的鸡巴",
-        text: "明明脚痛得要命，前面却完全勃起了，把短裤顶出一个明显的包。\n隔着布料用力揉，能感觉到又热又硬，顶端已经湿了一小块。\n把他的鸡巴从裤腰里掏出来，和自己的握在一起，一边蹭他的肿脚一边撸。\n等他快射的时候用力捏住根部不让他射，同时加重脚上的力道，看他哭着求你。"
-      },
-      {
-        id: "abs",
-        label: "腹肌",
-        left: 55, top: 25, width: 35, height: 25,
-        title: "紧绷的腹肌",
-        text: "因为疼痛，腹肌一直处于紧绷状态，一条一条都凸得很明显。\n用手掌用力按下去，能感觉到肌肉在你手底下发抖。\n把精液射在他腹肌上，再抹开，白色的液体填满每一道沟壑。\n最后用他肿脚的脚心把腹肌上的精液蹭干净，又脏又色情。"
-      },
-      {
-        id: "nipple",
-        label: "乳头",
-        left: 60, top: 15, width: 25, height: 15,
-        title: "被冷落的乳头",
-        text: "胸口一直敞着，两个乳头因为凉和紧张已经硬起来了。\n用手指拧、拔、掐，他会下意识挺胸，却因为颈托没法躲开。\n一边拧他的乳头，一边用另一只手狠狠揉他的肿脚，双重刺激会让他前后都受不了。\n用舌头绕着乳头打转，再突然含住用力吸，他会骂出声，鸡巴却跳得更厉害。"
-      }
-    ]
-  }
-  // 后面继续加更多图片和热区
+const imageFiles = [
+  // 这里会在运行时动态补充，或者你可以把文件名加进来
 ];
+
+// 默认热区模板（当图片还没有自定义热区时使用）
+const defaultHotspots = [
+  {
+    id: "foot",
+    label: "脚掌",
+    left: 5, top: 10, width: 55, height: 70,
+    title: "肿胀脚掌",
+    text: "整只脚肿得发亮，皮肤紧绷。用力揉按脚心，能感觉到里面又热又软。疼痛让他脚趾蜷曲，却因为肿胀怎么也蜷不紧。"
+  },
+  {
+    id: "toes",
+    label: "脚趾",
+    left: 15, top: 5, width: 40, height: 25,
+    title: "肿胀脚趾",
+    text: "脚趾挤在一起，肿得发紫。用手指强行掰开趾缝，能看到里面湿热的嫩肉。含进去吸的时候，他整条腿都会绷紧。"
+  },
+  {
+    id: "cast",
+    label: "石膏",
+    left: 50, top: 30, width: 45, height: 50,
+    title: "石膏",
+    text: "厚厚的石膏固定着受伤的部位，边缘已经磨出毛边。用手指沿着边缘抠进去，能摸到里面湿热的皮肤。"
+  }
+];
+
+// 构建 images 数组
+function buildImages() {
+  // 从 localStorage 读取用户编辑过的数据
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem('hotspot_data') || '{}');
+  } catch(e) {}
+
+  // 这里先用一个基础列表，实际使用时会通过编辑器不断完善
+  // 为了让系统能跑起来，我们先创建一个动态加载逻辑
+  const list = [];
+
+  // 如果你知道具体文件名，可以在这里手动添加
+  // 或者依靠编辑器来管理
+
+  // 临时：让系统至少能工作
+  // 实际项目中建议把所有文件名列出来
+  const knownFiles = Object.keys(saved);
+  
+  if (knownFiles.length > 0) {
+    knownFiles.forEach((filename, i) => {
+      list.push({
+        src: `assets/images/${filename}`,
+        name: saved[filename].name || `图片 ${i+1}`,
+        hotspots: saved[filename].hotspots || JSON.parse(JSON.stringify(defaultHotspots))
+      });
+    });
+  }
+
+  // 如果 localStorage 是空的，就返回空数组，让用户先去编辑器添加
+  return list;
+}
+
+let images = buildImages();
+
+// 供编辑器使用的保存函数
+function saveHotspotData(data) {
+  try {
+    localStorage.setItem('hotspot_data', JSON.stringify(data));
+    images = buildImages(); // 刷新
+    return true;
+  } catch(e) {
+    console.error(e);
+    return false;
+  }
+}
+
+function getHotspotData() {
+  try {
+    return JSON.parse(localStorage.getItem('hotspot_data') || '{}');
+  } catch(e) {
+    return {};
+  }
+}
